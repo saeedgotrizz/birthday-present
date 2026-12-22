@@ -10,7 +10,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 history.scrollRestoration = 'manual';
 
 /* ---------- gallery ---------- */
-const PICS = ['9', '1.jpeg', '6', '4.jpeg', '8', '5', '2.jpeg', '11', '7', '3.jpeg', '10'], car = $('carousel');
+const PICS = ['9', '1.jpeg', '6', '4.jpeg', '8', '5', '2.jpeg', '11', '7', '3.jpeg', '10', '12', '13'], car = $('carousel');
 PICS.forEach((p, i) => {
   const vid = !p.includes('.'), e = document.createElement('button'), m = new Image();
   e.setAttribute('aria-label', `Open ${vid ? 'video' : 'photo'} ${i + 1}`); e.style.setProperty('--a', i * 360 / PICS.length + 'deg');
@@ -101,7 +101,7 @@ function frame(t) {
 }
 const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 let idle; const hint = $('hint');
-function rest() { clearTimeout(idle); hint.classList.remove('on'); idle = setTimeout(() => { if (ready() && live && live.id !== 'end' && live.id !== 'letter') hint.classList.add('on'); }, window.scrollY < 20 ? 900 : 2600); }
+function rest() { clearTimeout(idle); hint.classList.remove('on'); idle = setTimeout(() => { if (ready() && live && live.id !== 'last' && live.id !== 'letter') hint.classList.add('on'); }, window.scrollY < 20 ? 900 : 2600); }
 addEventListener('scroll', () => { wake(); rest(); }, { passive: true });
 function refit() { measure(); wake(); }
 addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; refit(); } });
@@ -119,6 +119,7 @@ function tick() {
 }
 root.classList.add('locked'); width = innerWidth; scrollTo(0, 0); measure(); draw(); const clock = setInterval(tick, 1000); tick();
 $('gift').onclick = () => { if (!ready()) { $('gateMsg').textContent = 'Not yet! It opens at midnight 😌'; return; } scrollTo({ top: secs[1].top, behavior: 'smooth' }); };
+$('surprise').onclick = () => { hearts(30, .5, .5); view('meme', true); };
 $('again').onclick = () => scrollTo({ top: 0, behavior: 'auto' });
 
 /* music: pehla tap kahin bhi ho, chal parta hai */
