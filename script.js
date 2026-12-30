@@ -120,7 +120,6 @@ function tick() {
 root.classList.add('locked'); width = innerWidth; scrollTo(0, 0); measure(); draw(); const clock = setInterval(tick, 1000); tick();
 $('gift').onclick = () => { if (!ready()) { $('gateMsg').textContent = 'Not yet! It opens at midnight 😌'; return; } scrollTo({ top: secs[1].top, behavior: 'smooth' }); };
 $('surprise').onclick = () => { hearts(30, .5, .5); view('meme', true); };
-$('again').onclick = () => scrollTo({ top: 0, behavior: 'auto' });
 
 /* music: pehla tap kahin bhi ho, chal parta hai */
 let muted = false;
