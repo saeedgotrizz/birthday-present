@@ -34,6 +34,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cap.note{font:600 18px/1.4 var(--body);color:#ffe0ed}
 [data-mid] .caps{top:0;bottom:0}[data-mid] .cap{align-self:center;font-size:clamp(40px,11.5vw,72px);line-height:1.05}
 
+/* sab se pehle */
+#pehle .pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:0 20px calc(var(--vh)*8);text-align:center}
+#pehle .neon{font-size:clamp(42px,11.5vw,84px);max-width:11em;animation:aao 1.2s .3s ease-out both}
+#pehle .neon span{display:block;margin-top:.3em;text-shadow:none}
+#pehle .hand{font-size:clamp(32px,8.6vw,52px);line-height:1.1;text-shadow:0 2px 12px #2a0619;animation:aao 1s 2.6s ease-out both}
+@keyframes aao{from{opacity:0;transform:translateY(24px)}}
+
 /* gift */
 #gate .pin{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--vh)*11 + env(safe-area-inset-top)) 20px calc(var(--vh)*13)}
 #gateTop{font-size:clamp(42px,11.5vw,76px)}
