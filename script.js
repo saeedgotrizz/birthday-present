@@ -92,7 +92,7 @@ function draw() {
     });
     FX[s.id]?.(s, P, e);
   }
-  if (now !== live) { live = now; sky(live.mood); Music.mode(live.song); if (secs.indexOf(live) > 1) $('music').classList.add('used'); }
+  if (now !== live) { live = now; sky(live.mood); Music.mode(live.song); if (!['pehle', 'gate', 'hello'].includes(live.id)) $('music').classList.add('used'); }
 }
 function frame(t) {
   const to = window.scrollY, dt = Math.min(64, t - last || 16); last = t;
@@ -118,7 +118,7 @@ function tick() {
   put('cd', n / 86400 | 0); put('ch', (n / 3600 | 0) % 24); put('cm', (n / 60 | 0) % 60); put('cs', n % 60);
 }
 root.classList.add('locked'); width = innerWidth; scrollTo(0, 0); measure(); draw(); const clock = setInterval(tick, 1000); tick();
-$('gift').onclick = () => { if (!ready()) { $('gateMsg').textContent = 'Not yet! It opens at midnight 😌'; return; } scrollTo({ top: secs[1].top, behavior: 'smooth' }); };
+$('gift').onclick = () => { if (!ready()) { $('gateMsg').textContent = 'Not yet! It opens at midnight 😌'; return; } scrollTo({ top: $('hello').offsetTop, behavior: 'smooth' }); };
 $('surprise').onclick = () => { hearts(30, .5, .5); view('meme', true); };
 
 /* music: pehla tap kahin bhi ho, chal parta hai */
